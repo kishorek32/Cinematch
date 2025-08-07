@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Movie Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .movie-card {
+            background-color: #333;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+        }
+        .movie-card img {
+            max-width: 100%;
+            height: auto;
+        }
+        .movie-card p {
+            padding: 10px;
+            font-size: 0.9em;
+            color: #fff;
+        }
+        .container h1 {
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Here are some recommendations for you!</h1>
+        <div class="movie-grid">
+            {% if movies %}
+                {% for movie in movies %}
+                    <div class="movie-card">
+                        <img src="https://image.tmdb.org/t/p/w500/{{ movie.poster_path }}" alt="{{ movie.title }} Poster">
+                        <p>{{ movie.title }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No recommendations found. Try liking more movies to get better suggestions!</p>
+            {% endif %}
+        </div>
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        </p>
+    </div>
+</body>
+</html>

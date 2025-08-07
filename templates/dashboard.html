@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommender - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome to Your Movie Dashboard</h2>
+        <a href="{{ url_for('recommendations') }}" class="button">Get Recommendations</a>
+        <a href="{{ url_for('logout') }}" class="button">Logout</a>
+        
+        <div class="section">
+            <h3>Add a Watched Movie</h3>
+            <input type="text" id="searchWatched" placeholder="Search for a movie..." onkeyup="searchMovies('watched')">
+            <div class="search-results" id="searchResultsWatched"></div>
+            
+            <input type="text" id="watchedMovieTitle" placeholder="Selected Movie Title" readonly>
+            <input type="hidden" id="watchedMovieId">
+            <input type="number" id="rating" placeholder="Your Rating (1-10)" min="1" max="10">
+            <button onclick="addWatchedMovie()">Add to Watched</button>
+            
+            <h4>Your Watched Movies</h4>
+            <ul id="watchedList">
+                {% for _, title, rating in watched_data %}
+                    <li>{{ title }} (Rating: {{ rating }})</li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h3>Add a Liked Movie</h3>
+            <input type="text" id="searchLiked" placeholder="Search for a movie..." onkeyup="searchMovies('liked')">
+            <div class="search-results" id="searchResultsLiked"></div>
+
+            <input type="text" id="likedMovieTitle" placeholder="Selected Movie Title" readonly>
+            <input type="hidden" id="likedMovieId">
+            <button onclick="addLikedMovie()">Add to Liked</button>
+            
+            <h4>Your Liked Movies</h4>
+            <ul id="likedList">
+                {% for _, title in liked_data %}
+                    <li>{{ title }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
